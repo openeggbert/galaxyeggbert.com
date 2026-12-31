@@ -58,11 +58,11 @@ Review, repeat without `--dry-run`, then commit and push the changes if needed. 
 never commits or builds; it uses the four release packages and calls `tools/update-web-build.sh`
 for the unpacked web zip. Full details are in the game's `docs/releasing.md`.
 
-**A new web build of the game.** Build the `WEBGL2` target in the game repository
+**A new web build of the game.** Build the `web` preset in the game repository
 (see its README), then:
 
 ```bash
-tools/update-web-build.sh                 # from ../galaxy-eggbert/build-cna-webgl2
+tools/update-web-build.sh                 # from ../galaxy-eggbert/build-web
 tools/update-web-build.sh /path/to/build  # or from anywhere else
 ```
 
@@ -87,7 +87,7 @@ under Xvfb with its QA autoplay at 1600×960 and Ultra graphics, and grab the wi
 tools/capture/missions.sh out 042 055 081      # out/m042/, out/m055/, ... one frame every 5 s
 ```
 
-They need a native build in `../galaxy-eggbert/build-cna-opengl3`, plus Xvfb, xdotool and ImageMagick.
+They need a native build in `../galaxy-eggbert/build`, plus Xvfb, xdotool and ImageMagick.
 Run one capture at a time, because llvmpipe under Xvfb is CPU-heavy. The run directory sits in the game's
 `build-probe/website-run/`, so delete it and your `out/` folder when you're done.
 

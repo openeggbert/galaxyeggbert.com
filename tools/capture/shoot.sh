@@ -7,7 +7,7 @@
 #
 # Environment:
 #   GAME_REPO   the game checkout (default: ../galaxy-eggbert next to this site)
-#   GAME_BUILD  its native build directory (default: $GAME_REPO/build-cna-opengl3)
+#   GAME_BUILD  its native build directory (default: $GAME_REPO/build)
 #   SHOT_W/H    window and display size (default 1600x960, the game's 5:3)
 #   SHOT_RUN    run directory with the player's files (default: $GAME_REPO/build-probe/website-run)
 #   CLICK_HOLD  seconds a click holds the button (default 0.8: slow Ultra frames miss short clicks)
@@ -19,7 +19,7 @@
 set -u
 site="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 repo="${GAME_REPO:-$site/../galaxy-eggbert}"; repo="$(cd "$repo" && pwd)"
-build="${GAME_BUILD:-$repo/build-cna-opengl3}"
+build="${GAME_BUILD:-$repo/build}"
 out="$(mkdir -p "$1" && cd "$1" && pwd)"
 steps="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"
 shift 2
@@ -30,7 +30,7 @@ fi
 run="${SHOT_RUN:-$repo/build-probe/website-run}"
 mkdir -p "$run"
 for d in Content avatars3d textures3d worlds3d; do ln -sfn "$repo/$d" "$run/$d"; done
-# A hard link (or copy), not a symlink: CNA finds its content next to the executable's real path.
+# A hard link (or copy), not a symlink: the game finds its content next to the executable's real path.
 # GAME_BINARY pins one binary for a whole series of runs while the build directory keeps changing.
 bin="${GAME_BINARY:-$build/GalaxyEggbert}"
 rm -f "$run/GalaxyEggbert"; ln "$bin" "$run/GalaxyEggbert" 2>/dev/null || cp -p "$bin" "$run/GalaxyEggbert"

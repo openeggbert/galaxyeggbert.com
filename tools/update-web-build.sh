@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Copies the game's WebAssembly build into play/game/ so the site serves it at /play/.
 #
-# Usage: tools/update-web-build.sh [path/to/build-cna-webgl2]
-#   default: ../galaxy-eggbert/build-cna-webgl2 (a sibling checkout of the game)
+# Usage: tools/update-web-build.sh [path/to/build-web]
+#   default: ../galaxy-eggbert/build-web (a sibling checkout of the game)
 #
 # The build itself is made in the game repository (see its README, "Web / Emscripten build").
 # This script only copies the finished files; it never builds anything.
 set -euo pipefail
 
 site="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-build="${1:-$site/../galaxy-eggbert/build-cna-webgl2}"
+build="${1:-$site/../galaxy-eggbert/build-web}"
 build="$(cd "$build" && pwd)"
 dest="$site/play/game"
 
